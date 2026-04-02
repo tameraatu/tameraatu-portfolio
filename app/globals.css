@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fafafa;
+  --foreground: #0a0a0a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@keyframes hero-pop-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+.hero-pop-in {
+  opacity: 0;
+  animation: hero-pop-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-pop-in {
+    animation: none;
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Fan: résumé-only → spread; bounce hover after spread (see FanLinkCard) */
+.fan-stage {
+  --fan-step: 3.25rem;
+  position: relative;
+  height: 5.75rem;
+  overflow: visible;
+  width: 100%;
+  max-width: 30rem;
+}
+
+@media (min-width: 640px) {
+  .fan-stage {
+    --fan-step: 3.5rem;
+  }
+}
+
+.fan-slot {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform-origin: center bottom;
+  transition:
+    transform 0.72s cubic-bezier(0.34, 1.55, 0.64, 1),
+    opacity 0.4s ease;
+}
+
+/* Closed: only résumé (slot 2) visible */
+.fan-slot--2 {
+  z-index: 4;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) rotate(0deg) scale(1);
+}
+
+.fan-slot--0,
+.fan-slot--1,
+.fan-slot--3 {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) rotate(0deg) scale(0.92);
+}
+
+.fan-slot--0.is-open {
+  z-index: 2;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(calc(-50% - 1.5 * var(--fan-step))) rotate(-12deg) scale(1);
+}
+
+.fan-slot--1.is-open {
+  z-index: 3;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(calc(-50% - 0.5 * var(--fan-step)))
+  translateY(-0.4rem) rotate(-4deg) scale(1);
+}
+
+.fan-slot--2.is-open {
+  z-index: 3;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(calc(-50% + 0.5 * var(--fan-step)))
+  translateY(-0.5rem) rotate(4deg) scale(1);
+}
+
+.fan-slot--3.is-open {
+  z-index: 2;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(calc(-50% + 1.5 * var(--fan-step)))
+  rotate(12deg) scale(1);
+}
+
+@keyframes fan-tile-bounce-hover {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-10px) scale(1.09);
+  }
+  55% {
+    transform: translateY(-4px) scale(1.03);
+  }
+  75% {
+    transform: translateY(-8px) scale(1.06);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.fan-tile-bounce:hover {
+  animation: fan-tile-bounce-hover 0.6s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+
+
+/* Very subtle idle float after fan opens — slow, low amplitude */
+@keyframes fan-tile-idle-drift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -2px;
+  }
+}
+
+.fan-tile-idle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fan-tile-idle-drift 4.75s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fan-slot {
+    transition: none;
+  }
+
+  .fan-slot--0 {
+    transform: translateX(calc(-50% - 1.5 * var(--fan-step))) rotate(-12deg) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 2;
+  }
+
+  .fan-slot--1 {
+    transform: translateX(calc(-50% - 0.5 * var(--fan-step)))
+    translateY(-0.4rem) rotate(-4deg) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 3;
+  }
+
+  .fan-slot--2 {
+    transform: translateX(calc(-50% + 0.5 * var(--fan-step)))
+    translateY(-0.5rem) rotate(4deg) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 3;
+  }
+
+  .fan-slot--3 {
+    transform: translateX(calc(-50% + 1.5 * var(--fan-step))) rotate(12deg) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 2;
+  }
+
+  .fan-tile-bounce:hover {
+    animation: none;
+  }
+
+  .fan-tile-idle {
+    animation: none;
+  }
+}
